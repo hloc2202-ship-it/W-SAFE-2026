@@ -1,0 +1,191 @@
+<div id="warehouse-schematic" aria-label="Sơ đồ nguyên lý kết nối hệ thống kho thông minh">
+  <style>
+    #warehouse-schematic { color: var(--foreground); width: 100%; }
+    #warehouse-schematic .intro { margin-bottom: 12px; }
+    #warehouse-schematic .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 14px; }
+    #warehouse-schematic .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    #warehouse-schematic .swatch { width: 22px; height: 3px; display: inline-block; }
+    #warehouse-schematic .sig { background: var(--viz-series-1); }
+    #warehouse-schematic .pwr { background: var(--viz-series-2); }
+    #warehouse-schematic .load { background: var(--viz-series-3); }
+    #warehouse-schematic .gnd { background: var(--muted-foreground); }
+    #warehouse-schematic svg { width: 100%; height: auto; display: block; }
+    #warehouse-schematic svg text { fill: var(--foreground); font-size: 12px; font-weight: 400; }
+    #warehouse-schematic svg .title { font-size: 15px; font-weight: 500; }
+    #warehouse-schematic svg .group-title { font-size: 13px; font-weight: 500; }
+    #warehouse-schematic svg .small { font-size: 11px; fill: var(--muted-foreground); }
+    #warehouse-schematic svg .box { fill: color-mix(in srgb, var(--card) 72%, transparent); stroke: var(--border); stroke-width: 1.5; }
+    #warehouse-schematic svg .mcu { fill: color-mix(in srgb, var(--viz-series-1) 11%, var(--card)); stroke: var(--viz-series-1); stroke-width: 2; }
+    #warehouse-schematic svg .warn { fill: color-mix(in srgb, var(--yellow) 12%, var(--card)); stroke: var(--yellow); stroke-width: 1.5; }
+    #warehouse-schematic svg .wire { fill: none; stroke: var(--viz-series-1); stroke-width: 2; }
+    #warehouse-schematic svg .power { fill: none; stroke: var(--viz-series-2); stroke-width: 2.5; }
+    #warehouse-schematic svg .load-wire { fill: none; stroke: var(--viz-series-3); stroke-width: 2.5; }
+    #warehouse-schematic svg .ground { fill: none; stroke: var(--muted-foreground); stroke-width: 2; }
+    #warehouse-schematic svg .bus { fill: none; stroke: var(--viz-series-1); stroke-width: 4; opacity: .5; }
+    #warehouse-schematic svg .dot { fill: var(--viz-series-1); }
+    #warehouse-schematic svg .pwr-dot { fill: var(--viz-series-2); }
+    #warehouse-schematic svg .load-dot { fill: var(--viz-series-3); }
+    #warehouse-schematic svg .pin { font-weight: 500; }
+    #warehouse-schematic .note { margin-top: 12px; }
+  </style>
+
+  <h2 class="intro">Sơ đồ nguyên lý kết nối – ESP32 Kho thông minh</h2>
+  <div class="legend text-small" aria-label="Chú giải màu dây">
+    <span><i class="swatch sig"></i>Tín hiệu</span>
+    <span><i class="swatch pwr"></i>Nguồn logic</span>
+    <span><i class="swatch load"></i>Nguồn tải 5/12 V</span>
+    <span><i class="swatch gnd"></i>GND chung</span>
+  </div>
+
+  <svg viewBox="0 0 720 1190" role="img" aria-labelledby="ws-title ws-desc">
+    <title id="ws-title">Sơ đồ đấu nối ESP32 với màn hình, cảm biến, thẻ nhớ, LoRa, còi và quạt</title>
+    <desc id="ws-desc">Ba khối bus SPI, I2C và tín hiệu điều khiển, kèm nguồn và cảnh báo mức điện áp.</desc>
+
+    <text x="360" y="24" text-anchor="middle" class="title">ESP32 DEVKIT — SƠ ĐỒ KẾT NỐI ĐÃ ĐỐI CHIẾU VỚI MÃ NGUỒN</text>
+
+    <!-- SPI -->
+    <rect x="12" y="42" width="696" height="340" rx="8" class="box"/>
+    <text x="28" y="67" class="group-title">1. BUS SPI DÙNG CHUNG</text>
+
+    <rect x="25" y="86" width="150" height="220" rx="6" class="mcu"/>
+    <text x="100" y="110" text-anchor="middle" class="group-title">ESP32</text>
+    <text x="42" y="143" class="pin">GPIO18 — SCK</text>
+    <text x="42" y="174" class="pin">GPIO19 — MISO</text>
+    <text x="42" y="205" class="pin">GPIO23 — MOSI</text>
+    <text x="42" y="243" class="pin">GPIO15 — TFT_CS</text>
+    <text x="42" y="268" class="pin">GPIO5 — SD_CS</text>
+    <text x="42" y="293" class="pin">GPIO17 — LoRa_CS</text>
+
+    <path d="M175 138 H208 V313" class="bus"/>
+    <path d="M175 169 H200 V313" class="wire"/>
+    <path d="M175 200 H192 V313" class="wire"/>
+    <circle cx="208" cy="138" r="4" class="dot"/><circle cx="200" cy="169" r="4" class="dot"/><circle cx="192" cy="200" r="4" class="dot"/>
+
+    <rect x="238" y="86" width="138" height="220" rx="6" class="box"/>
+    <text x="307" y="110" text-anchor="middle" class="group-title">TFT ST7796</text>
+    <text x="252" y="143">SCK ← GPIO18</text>
+    <text x="252" y="174">SDO ← GPIO19</text>
+    <text x="252" y="205">SDI ← GPIO23</text>
+    <text x="252" y="243">CS ← GPIO15</text>
+    <text x="252" y="268">DC/RS ← GPIO2</text>
+    <text x="252" y="293">RST ← GPIO4</text>
+    <text x="252" y="318">BL ← GPIO27</text>
+
+    <rect x="390" y="86" width="138" height="220" rx="6" class="box"/>
+    <text x="459" y="110" text-anchor="middle" class="group-title">Khe microSD</text>
+    <text x="404" y="143">SCK ← GPIO18</text>
+    <text x="404" y="174">MISO → GPIO19</text>
+    <text x="404" y="205">MOSI ← GPIO23</text>
+    <text x="404" y="243">CS ← GPIO5</text>
+    <text x="404" y="277" class="small">Module hoặc khe 3.3 V</text>
+
+    <rect x="542" y="86" width="150" height="220" rx="6" class="box"/>
+    <text x="617" y="110" text-anchor="middle" class="group-title">LoRa SX1278</text>
+    <text x="556" y="143">SCK ← GPIO18</text>
+    <text x="556" y="174">MISO → GPIO19</text>
+    <text x="556" y="205">MOSI ← GPIO23</text>
+    <text x="556" y="243">NSS/CS ← GPIO17</text>
+    <text x="556" y="268">RST → 3.3 V</text>
+    <text x="556" y="293">DIO0 → không nối</text>
+    <text x="556" y="318" class="small">Nguồn bắt buộc 3.3 V</text>
+
+    <path d="M175 238 H238" class="wire"/><path d="M175 263 H390" class="wire"/><path d="M175 288 H542" class="wire"/>
+    <text x="28" y="342" class="small">SCK/MISO/MOSI đi song song tới cả 3 thiết bị; mỗi thiết bị có một chân CS riêng.</text>
+    <text x="28" y="363" class="small">TFT_eSPI thực tế đặt SPI 40 MHz; SD thử 20/10/4 MHz; LoRa dùng cùng đối tượng SPI.</text>
+
+    <!-- I2C -->
+    <rect x="12" y="396" width="696" height="330" rx="8" class="box"/>
+    <text x="28" y="421" class="group-title">2. HAI BUS I²C</text>
+
+    <rect x="25" y="443" width="150" height="235" rx="6" class="mcu"/>
+    <text x="100" y="467" text-anchor="middle" class="group-title">ESP32</text>
+    <text x="42" y="505" class="pin">GPIO21 — SDA0</text>
+    <text x="42" y="536" class="pin">GPIO22 — SCL0</text>
+    <text x="42" y="579" class="pin">GPIO25 — SDA1</text>
+    <text x="42" y="610" class="pin">GPIO26 — SCL1</text>
+    <text x="42" y="647" class="pin">GPIO32 — INT</text>
+    <text x="42" y="672" class="pin">GPIO33 — RST</text>
+
+    <path d="M175 500 H211 V560" class="bus"/><path d="M175 531 H202 V560" class="wire"/>
+    <circle cx="211" cy="500" r="4" class="dot"/><circle cx="202" cy="531" r="4" class="dot"/>
+
+    <rect x="238" y="443" width="138" height="150" rx="6" class="box"/>
+    <text x="307" y="467" text-anchor="middle" class="group-title">GT911 cảm ứng</text>
+    <text x="252" y="499">SDA ← GPIO21</text>
+    <text x="252" y="524">SCL ← GPIO22</text>
+    <text x="252" y="549">INT → GPIO32</text>
+    <text x="252" y="574">RST ← GPIO33</text>
+
+    <rect x="390" y="443" width="138" height="150" rx="6" class="box"/>
+    <text x="459" y="467" text-anchor="middle" class="group-title">SHT30 trong kho</text>
+    <text x="404" y="499">SDA ↔ GPIO21</text>
+    <text x="404" y="524">SCL ← GPIO22</text>
+    <text x="404" y="555">Địa chỉ 0x44</text>
+
+    <rect x="542" y="443" width="150" height="150" rx="6" class="box"/>
+    <text x="617" y="467" text-anchor="middle" class="group-title">RTC DS3231</text>
+    <text x="556" y="499">SDA ↔ GPIO21</text>
+    <text x="556" y="524">SCL ← GPIO22</text>
+    <text x="556" y="555">Địa chỉ 0x68</text>
+
+    <rect x="238" y="610" width="290" height="90" rx="6" class="box"/>
+    <text x="383" y="635" text-anchor="middle" class="group-title">SHT30 ngoài kho — bus Wire1 riêng</text>
+    <text x="258" y="666">SDA ↔ GPIO25</text>
+    <text x="392" y="666">SCL ← GPIO26</text>
+    <text x="258" y="688" class="small">Địa chỉ 0x44 · 400 kHz</text>
+    <path d="M175 574 H238" class="wire"/><path d="M175 605 H226 V675 H238" class="wire"/>
+
+    <text x="28" y="718" class="small">Wire0 chạy 400 kHz. Chỉ dùng một bộ điện trở kéo lên SDA/SCL tới 3.3 V nếu các module chưa có sẵn.</text>
+
+    <!-- Analog and outputs -->
+    <rect x="12" y="740" width="696" height="300" rx="8" class="box"/>
+    <text x="28" y="765" class="group-title">3. CẢM BIẾN KHÓI, CÒI VÀ HAI QUẠT</text>
+
+    <rect x="25" y="786" width="150" height="216" rx="6" class="mcu"/>
+    <text x="100" y="810" text-anchor="middle" class="group-title">ESP32</text>
+    <text x="42" y="850" class="pin">GPIO34 — ADC</text>
+    <text x="42" y="881" class="pin">GPIO35 — IN</text>
+    <text x="42" y="922" class="pin">GPIO13 — OUT</text>
+    <text x="42" y="963" class="pin">GPIO14 — OUT</text>
+    <text x="42" y="991" class="pin">GPIO16 — OUT</text>
+
+    <rect x="232" y="786" width="190" height="105" rx="6" class="box"/>
+    <text x="327" y="810" text-anchor="middle" class="group-title">MQ-135 module</text>
+    <text x="248" y="843">AO → GPIO34</text>
+    <text x="248" y="868">DO → GPIO35</text>
+    <path d="M175 845 H232" class="wire"/><path d="M175 876 H232" class="wire"/>
+
+    <rect x="447" y="786" width="245" height="105" rx="6" class="warn"/>
+    <text x="463" y="810" class="group-title">Bắt buộc kiểm tra mức áp</text>
+    <text x="463" y="840">AO và DO vào ESP32 phải ≤ 3.3 V.</text>
+    <text x="463" y="864">Nếu module ra 5 V: thêm chia áp/</text>
+    <text x="463" y="883">chuyển mức trước GPIO34 và GPIO35.</text>
+
+    <rect x="232" y="908" width="190" height="82" rx="6" class="box"/>
+    <text x="327" y="932" text-anchor="middle" class="group-title">Driver còi</text>
+    <text x="248" y="960">GPIO13 → transistor/MOSFET</text>
+    <text x="248" y="981" class="small">Không kéo còi trực tiếp từ GPIO</text>
+    <path d="M175 917 H232" class="wire"/>
+
+    <rect x="447" y="908" width="245" height="82" rx="6" class="box"/>
+    <text x="569" y="932" text-anchor="middle" class="group-title">Hai module rơ-le</text>
+    <text x="463" y="957">GPIO14 → IN quạt hút</text>
+    <text x="463" y="980">GPIO16 → IN quạt thổi · kích HIGH</text>
+    <path d="M175 958 H447" class="wire"/><path d="M175 986 H447" class="wire"/>
+
+    <text x="28" y="1028" class="small">Tiếp điểm COM–NO của từng rơ-le đóng/cắt nguồn quạt 12 V; không đưa dòng quạt qua ESP32.</text>
+
+    <!-- Power -->
+    <rect x="12" y="1054" width="696" height="122" rx="8" class="box"/>
+    <text x="28" y="1079" class="group-title">4. NGUỒN VÀ MASS</text>
+    <path d="M42 1105 H678" class="ground"/><circle cx="80" cy="1105" r="4" fill="var(--muted-foreground)"/>
+    <text x="360" y="1098" text-anchor="middle">GND CHUNG: ESP32 + tất cả module + nguồn driver/rơ-le</text>
+    <path d="M42 1139 H344" class="power"/><circle cx="80" cy="1139" r="4" class="pwr-dot"/>
+    <text x="193" y="1132" text-anchor="middle">3.3 V: SX1278 và logic 3.3 V</text>
+    <path d="M376 1139 H678" class="load-wire"/><circle cx="414" cy="1139" r="4" class="load-dot"/>
+    <text x="527" y="1132" text-anchor="middle">5/12 V: còi, rơ-le và quạt theo định mức</text>
+    <text x="360" y="1165" text-anchor="middle" class="small">Nguồn TFT, GT911, SD, SHT30, DS3231 phải theo đúng loại module thực tế; không suy đoán từ mã.</text>
+  </svg>
+
+  <p class="note text-small text-muted">GPIO2, GPIO5 và GPIO15 là chân strap khởi động của ESP32; tránh để module ngoài cưỡng bức sai mức trong lúc reset. GPIO34/35 chỉ làm đầu vào.</p>
+</div>
